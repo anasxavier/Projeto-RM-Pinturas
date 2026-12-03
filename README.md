@@ -31,9 +31,3 @@ Sistema web desenvolvido para automatizar a elaboração de orçamentos de pintu
 * **Back-end:** JavaServer Pages (JSP) com JDBC.
 * **Banco de Dados:** MySQL (`utf8mb4`).
 * **Servidor:** Apache Tomcat (XAMPP).
-
----
-
-## 🗄️ Banco de Dados
-
-Execute o script SQL abaixo no MySQL para criar o banco de dados e a tabela utilizados pelo sistema:
