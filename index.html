@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RM Pinturas - Sistema de Orçamento</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111111;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231f1f1f' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .font-serif-elegant { font-family: 'Playfair Display', serif; }
+        .text-gold-gradient {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; color: transparent;
+        }
+        .bg-gold-gradient {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            color: #111; transition: all 0.3s ease;
+        }
+        .bg-gold-gradient:hover {
+            background: linear-gradient(to right, #fcf6ba, #bf953f, #fbf5b7, #aa771c, #b38728);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4); transform: translateY(-1px);
+        }
+        .border-gold { border-color: #b38728; }
+        .focus-gold:focus { outline: none; border-color: #fcf6ba; box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2); }
+        .fade-in { animation: fadeIn 0.4s ease-in-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        button:disabled { opacity: .6; cursor: wait; }
+    </style>
+</head>
+<body class="text-gray-300 min-h-screen flex flex-col items-center justify-center p-4">
+
+    <header class="text-center mb-8 fade-in">
+        <h1 class="text-5xl md:text-7xl font-serif-elegant font-bold text-gold-gradient tracking-wider mb-2">RM Pinturas</h1>
+        <p class="text-[10px] md:text-xs uppercase tracking-[0.2em] font-semibold text-[#fcf6ba] opacity-80">Soluções em Acabamento e Pintura Profissional</p>
+    </header>
+    <!-- ===== APRESENTAÇÃO DO SITE (início da página) ===== -->
+    <section id="apresentacao" class="w-full max-w-4xl mb-12 fade-in" style="animation-delay: 0.15s;">
+
+        <div class="text-center pb-12">
+            <p class="text-lg md:text-xl text-gray-300 font-light max-w-xl mx-auto">Descubra quanto custa o seu serviço em poucos minutos, sem esperar a resposta de uma mensagem.</p>
+            <a href="#orcamento" class="bg-gold-gradient inline-block mt-8 font-bold py-4 px-8 rounded-md text-sm uppercase tracking-widest">Solicitar orçamento</a>
+        </div>
+
+        <div class="border-t border-[#333] py-12 grid md:grid-cols-3 gap-8">
+            <h2 class="font-serif-elegant text-3xl text-[#fcf6ba]">O que fazemos</h2>
+            <dl class="md:col-span-2 divide-y divide-[#333]">
+                <div class="pb-5">
+                    <dt class="font-serif-elegant text-xl text-gray-100">Pintura interna</dt>
+                    <dd class="mt-1 text-gray-400">Massa corrida, tintas látex e acrílica, pintura epóxi, acabamentos decorativos e portas de madeira.</dd>
+                </div>
+                <div class="py-5">
+                    <dt class="font-serif-elegant text-xl text-gray-100">Pintura externa</dt>
+                    <dd class="mt-1 text-gray-400">Massa acrílica, texturas, grafiato, esmalte e pintura de grades.</dd>
+                </div>
+                <div class="py-5">
+                    <dt class="font-serif-elegant text-xl text-gray-100">Pisos</dt>
+                    <dd class="mt-1 text-gray-400">Cimento queimado, pintura acrílica e epóxi, demarcação e numeração de vagas.</dd>
+                </div>
+                <div class="pt-5">
+                    <dt class="font-serif-elegant text-xl text-gray-100">Fachadas</dt>
+                    <dd class="mt-1 text-gray-400">Lavagem, selador, massa, texturas e tintas para a frente do seu imóvel.</dd>
+                </div>
+            </dl>
+        </div>
+
+        <div class="border-t border-[#333] py-12">
+            <h2 class="font-serif-elegant text-3xl text-[#fcf6ba]">Como pedir seu orçamento</h2>
+            <ol class="mt-8 grid md:grid-cols-3 gap-8">
+                <li>
+                    <span class="font-serif-elegant text-5xl text-gold-gradient">1</span>
+                    <h3 class="mt-3 font-semibold text-gray-100">Cadastre-se</h3>
+                    <p class="mt-1 text-gray-400">Informe seu nome, telefone e e-mail.</p>
+                </li>
+                <li>
+                    <span class="font-serif-elegant text-5xl text-gold-gradient">2</span>
+                    <h3 class="mt-3 font-semibold text-gray-100">Simule o valor</h3>
+                    <p class="mt-1 text-gray-400">Escolha os serviços, informe as medidas e veja o valor e o prazo na hora.</p>
+                </li>
+                <li>
+                    <span class="font-serif-elegant text-5xl text-gold-gradient">3</span>
+                    <h3 class="mt-3 font-semibold text-gray-100">Aprove pelo WhatsApp</h3>
+                    <p class="mt-1 text-gray-400">Sua simulação segue pronta para a RM Pinturas agendar o serviço.</p>
+                </li>
+            </ol>
+            <p class="mt-8 text-gray-400 max-w-2xl">Pagamento à vista tem 5% de desconto no serviço, e você escolhe se quer o orçamento com ou sem nota fiscal.</p>
+        </div>
+
+        <div class="border-t border-[#333] py-12 grid md:grid-cols-3 gap-8">
+            <h2 class="font-serif-elegant text-3xl text-[#fcf6ba]">Onde atendemos</h2>
+            <div class="md:col-span-2">
+                <p class="text-lg text-gray-200">Atendemos em diversos bairros.</p>
+                <p class="mt-2 text-gray-400">Ligue ou chame no WhatsApp para confirmar o atendimento no seu endereço.</p>
+                <a href="tel:+5511994064050" class="inline-block mt-4 font-semibold text-[#fcf6ba] hover:underline">(11) 99406-4050</a>
+            </div>
+        </div>
+
+        <div class="border-t border-[#333] pt-12 text-center">
+            <a href="#orcamento" class="bg-gold-gradient inline-block font-bold py-4 px-8 rounded-md text-sm uppercase tracking-widest">Solicitar orçamento</a>
+        </div>
+    </section>
+    <!-- ===== FIM DA APRESENTAÇÃO ===== -->
+
+    <!-- Link para voltar à apresentação (aparece só na tela de orçamento) -->
+    <div id="voltar-inicio" class="w-full max-w-md mb-4" style="display:none;">
+        <a href="#inicio" class="text-sm text-[#fcf6ba] hover:underline">Voltar ao início</a>
+    </div>
+
+    <main id="painel" class="w-full max-w-md bg-[#1a1a1a] rounded-xl shadow-2xl border border-[#333] overflow-hidden fade-in" style="animation-delay: 0.1s;">
+
+        <div id="alert-msg" class="hidden px-4 py-3 text-sm font-semibold text-center transition-all duration-300"></div>
+
+        <!-- ABA 1: ACESSO AO USUÁRIO -->
+        <div id="aba-acesso" class="p-6 md:p-8 block">
+            <div class="text-center mb-6">
+                <h2 class="text-2xl font-serif-elegant text-[#fcf6ba] mb-1">Acesso do Cliente</h2>
+                <p class="text-sm text-gray-400">Preencha seus dados para iniciar o orçamento.</p>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label for="cliente-nome" class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">Nome Completo</label>
+                    <input type="text" id="cliente-nome" maxlength="100" placeholder="Seu nome" class="w-full bg-[#111] text-gray-200 p-3 border border-[#333] rounded-md focus-gold transition-all">
+                </div>
+                <div>
+                    <label for="cliente-telefone" class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">Telefone / WhatsApp</label>
+                    <input type="tel" id="cliente-telefone" maxlength="20" placeholder="(11) 99999-9999" class="w-full bg-[#111] text-gray-200 p-3 border border-[#333] rounded-md focus-gold transition-all">
+                </div>
+                <div>
+                    <label for="cliente-email" class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">E-mail</label>
+                    <input type="email" id="cliente-email" maxlength="100" placeholder="seu@email.com" class="w-full bg-[#111] text-gray-200 p-3 border border-[#333] rounded-md focus-gold transition-all">
+                </div>
+                <button id="btn-entrar" onclick="acessarSistema()" class="w-full bg-gold-gradient font-bold py-3 px-4 rounded-md mt-4 text-sm uppercase tracking-widest flex justify-center items-center gap-2">
+                    Entrar / Iniciar Orçamento
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- ABA 2: ORÇAMENTO ONLINE -->
+        <div id="aba-orcamento" class="p-6 md:p-8 hidden">
+            <div class="flex items-center justify-between mb-6 border-b border-[#333] pb-4">
+                <div>
+                    <h2 class="text-xl font-serif-elegant text-[#fcf6ba]">Simulador de Valores</h2>
+                    <p class="text-xs text-gray-400 mt-1">Bem-vindo(a), <span id="display-nome" class="text-gold-gradient font-semibold"></span></p>
+                </div>
+                <button onclick="voltarAcesso()" class="text-gray-500 hover:text-[#fcf6ba] transition-colors" title="Sair">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+                </button>
+            </div>
+
+            <div class="space-y-5">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">Tipo de Serviço</label>
+                    <div id="tabs" class="grid grid-cols-4 gap-2"></div>
+                </div>
+                <div>
+                    <p class="text-xs text-gray-500 mb-2">Informe a quantidade de cada serviço desejado. Você pode combinar itens de várias categorias.</p>
+                    <div id="lista" class="space-y-2 max-h-[22rem] overflow-y-auto pr-1"></div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">Nota Fiscal</label>
+                    <div class="flex gap-2">
+                        <button id="nf0" onclick="setNota(false)">Sem nota</button>
+                        <button id="nf1" onclick="setNota(true)">Com nota (+6%)</button>
+                    </div>
+                </div>
+                <button onclick="calcularOrcamento()" class="w-full bg-gold-gradient font-bold py-3 px-4 rounded-md text-sm uppercase tracking-widest">
+                    Calcular Orçamento
+                </button>
+            </div>
+
+            <div id="box-resultado" class="hidden mt-6 bg-[#111] border border-gold rounded-lg p-5 fade-in">
+                <p class="text-xs text-gray-400 uppercase tracking-wider text-center mb-1">Valor Estimado (serviço + material)</p>
+                <h2 id="valor-total" class="text-4xl font-serif-elegant font-bold text-gold-gradient text-center mb-4">R$ 0,00</h2>
+                <div class="text-sm space-y-2 mb-4 border-t border-[#333] pt-3">
+                    <div class="flex justify-between gap-3"><span class="text-gray-400">À vista (5% de desconto no serviço)</span><b id="v-avista" class="text-[#fcf6ba] whitespace-nowrap"></b></div>
+                    <div class="flex justify-between gap-3"><span class="text-gray-400">Somente mão de obra (à vista)</span><b id="v-mo" class="text-[#fcf6ba] whitespace-nowrap"></b></div>
+                    <div class="flex justify-between gap-3"><span class="text-gray-400">Prazo estimado</span><b id="v-prazo" class="text-[#fcf6ba] whitespace-nowrap"></b></div>
+                </div>
+                <button onclick="enviarWhatsapp()" class="w-full bg-[#25D366] hover:bg-[#1da851] text-white font-bold py-3 px-4 rounded-md transition-colors shadow-lg flex items-center justify-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"> <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/> </svg>
+                    Aprovar via WhatsApp
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-12 text-center fade-in" style="animation-delay: 0.2s;">
+        <p class="text-[#b38728] font-bold tracking-widest text-sm md:text-base">
+            CNPJ: 62.267.886/0001-91 | TELEFONE (11) 99406-4050
+        </p>
+    </footer>
+
+    <script>
+        // ===== DADOS DA PLANILHA "CÁLCULO DE ORÇAMENTO DE PINTURA 2026" (linhas 6 a 68) =====
+        // Cada item: [nome, unidade, preço do serviço (col. O), material (col. P), minutos por unidade (col. R)]
+        const DADOS = [
+            {n:"Interna", i:[
+                ["Massa corrida grossa", "m²", 16.0, 3.0, 25.0],
+                ["Massa corrida fina", "m²", 7.0, 2.0, 20.0],
+                ["Massa acrílica", "m²", 9.0, 3.0, 20.0],
+                ["Argamassa", "m²", 10.0, 1.0, 8.0],
+                ["Pintura tinta latex", "m²", 8.0, 2.0, 12.0],
+                ["Pintura tinta acrílica fosca", "m²", 8.0, 2.5, 12.0],
+                ["Pintura tinta acrílica acetinada/semi", "m²", 9.0, 2.9, 15.0],
+                ["Pintura epóxi", "m²", 22.0, 4.5, 15.0],
+                ["Decorativa - marmorato/cimento", "m²", 45.0, 10.0, 25.0],
+                ["Decorativa - linho/camurça", "m²", 35.0, 7.0, 20.0],
+                ["Esmalte sintético m2", "m²", 21.0, 4.4, 15.0],
+                ["Porta rústica - madeira", "m²", 25.0, 25.0, 300.0],
+                ["Porta repintura - madeira", "m²", 18.0, 20.0, 180.0]
+            ]},
+            {n:"Externa", i:[
+                ["Massa ACRÍLICA grossa", "m²", 18.0, 4.0, 30.0],
+                ["Massa ACRÍLICA fina", "m²", 9.0, 3.0, 25.0],
+                ["Argamassa", "m²", 10.0, 1.0, 8.0],
+                ["Pintura tinta latex", "m²", 9.0, 2.0, 12.0],
+                ["Pintura tinta acrílica fosca", "m²", 9.0, 2.5, 12.0],
+                ["Pintura tinta acrílica acetinada/semi", "m²", 10.0, 2.9, 15.0],
+                ["Pintura epóxi", "m²", 25.0, 2.9, 15.0],
+                ["Grades com pincel", "m²", 21.0, 4.5, 25.0],
+                ["Grades com pistola", "m²", 25.0, 4.4, 30.0],
+                ["Esmalte sintético m2", "m²", 21.0, 4.4, 15.0],
+                ["Textura projetada", "m²", 23.0, 8.5, 25.0],
+                ["Textura lisa - rolo", "m²", 9.0, 5.6, 12.0],
+                ["Textura - grafiato", "m²", 12.0, 5.6, 20.0]
+            ]},
+            {n:"Piso", i:[
+                ["Argamassa", "m²", 10.0, 4.0, 8.0],
+                ["Camada de cimento", "m²", 12.0, 3.0, 20.0],
+                ["Cimento queimado", "m²", 35.0, 1.0, 30.0],
+                ["Pintura acrílica piso", "m²", 10.0, 2.5, 12.0],
+                ["Pintura epóxi", "m²", 24.0, 2.9, 15.0],
+                ["Vaga - Esmalte sintético", "m²", 43.0, 2.9, 20.0],
+                ["Vaga - Epóxi", "m²", 46.0, 4.5, 22.0],
+                ["Numeração de vaga - Esmalte", "m²", 16.0, 2.5, 25.0],
+                ["Numeração de vaga - Epóxi", "m²", 18.0, 4.7, 25.0],
+                ["Demarcação com tinta relevo - m.l.", "m", 40.0, 100.0, 30.0],
+                ["Metro linear - Esmalte", "m", 8.0, 1.5, 7.0],
+                ["Metro linear - Epóxi", "m", 9.0, 2.6, 8.0]
+            ]},
+            {n:"Fachada", i:[
+                ["Massa ACRÍLICA grossa", "m²", 15.0, 4.0, 30.0],
+                ["Massa ACRÍLICA fina", "m²", 12.0, 3.0, 25.0],
+                ["Argamassa", "m²", 15.0, 1.0, 12.0],
+                ["Pintura tinta latex", "m²", 12.0, 2.0, 15.0],
+                ["Pintura tinta acrílica fosca", "m²", 12.0, 2.5, 15.0],
+                ["Pintura tinta acrílica acetinada/semi", "m²", 14.0, 2.9, 20.0],
+                ["Selador", "m²", 8.0, 1.6, 8.0],
+                ["Grades com pincel", "m²", 25.0, 4.5, 45.0],
+                ["Lavagem", "m²", 8.0, 1.5, 20.0],
+                ["Esmalte sintético", "m²", 25.0, 4.4, 20.0],
+                ["Textura projetada", "m²", 25.0, 8.5, 35.0],
+                ["Textura lisa - rolo", "m²", 12.0, 5.6, 12.0],
+                ["Textura - grafiato", "m²", 13.0, 5.6, 25.0]
+            ]}
+        ];
+
+        // ===== PARÂMETROS DO FECHAMENTO (linhas 73 a 93 da planilha) =====
+        const EPI = 0;              // D76 - aluguel de EPI's
+        const EXTRAS = 0;           // D77 - custos extras (somados ao serviço, como na planilha)
+        const ACRESCIMO_NF = 0.06;  // "COM NOTA + 6%"
+        const DESC_AVISTA = 0.05;   // desconto à vista (aplicado sobre o serviço)
+        const MIN_DIA = 480;        // minutos de um dia de trabalho (coluna M = S/480)
+        const MARGEM_PRAZO = 1.3;   // M74 = I74 * 130%
+
+        const dbCliente = { nome: '', telefone: '', email: '' };
+        const qtd = {};
+        let catAtual = 0, comNota = false;
+        const $ = id => document.getElementById(id);
+        const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        const msgBox = $('alert-msg');
+        let msgTimer;
+
+        function showMsg(message, type = 'error') {
+            msgBox.innerText = message;
+            msgBox.className = 'px-4 py-3 text-sm font-semibold text-center border ' +
+                (type === 'error' ? 'bg-red-900 text-red-200 border-red-700' : 'bg-green-900 text-green-200 border-green-700');
+            clearTimeout(msgTimer);
+            msgTimer = setTimeout(() => msgBox.classList.add('hidden'), 3500);
+        }
+
+        async function acessarSistema() {
+            const nome = $('cliente-nome').value.trim();
+            const telefone = $('cliente-telefone').value.trim();
+            const email = $('cliente-email').value.trim();
+
+            if (!nome || !telefone || !email) { showMsg('Por favor, preencha todos os campos.'); return; }
+            if (!/^\S+@\S+\.\S+$/.test(email)) { showMsg('Informe um e-mail válido.'); return; }
+
+            const btn = $('btn-entrar');
+            btn.disabled = true;
+            try {
+                const r = await fetch('processa_cadastro.jsp', {
+                    method: 'POST',
+                    body: new URLSearchParams({ txtnome: nome, txttelefone: telefone, txtemail: email })
+                });
+                const j = await r.json();   // se o JSP não existir/der erro, cai no catch
+                if (!r.ok || !j.ok) throw new Error(j.erro || ('HTTP ' + r.status));
+
+                Object.assign(dbCliente, { nome, telefone, email });
+                showMsg('Cadastro salvo! Redirecionando...', 'success');
+                setTimeout(() => {
+                    $('aba-acesso').classList.replace('block', 'hidden');
+                    $('aba-orcamento').classList.replace('hidden', 'block');
+                    $('painel').classList.replace('max-w-md', 'max-w-xl');
+                    $('display-nome').innerText = nome.split(' ')[0];
+                    renderTabs(); renderLista(); setNota(false);
+                }, 800);
+            } catch (e) {
+                console.error('Falha ao salvar cadastro:', e);
+                showMsg('Não foi possível salvar seu cadastro. Tente novamente.');
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function voltarAcesso() {
+            $('box-resultado').classList.add('hidden');
+            for (const k in qtd) delete qtd[k];
+            catAtual = 0;
+            $('aba-orcamento').classList.replace('block', 'hidden');
+            $('aba-acesso').classList.replace('hidden', 'block');
+            $('painel').classList.replace('max-w-xl', 'max-w-md');
+        }
+
+        function renderTabs() {
+            $('tabs').innerHTML = DADOS.map((c, ci) => {
+                const n = c.i.filter((_, ii) => qtd[ci + '-' + ii] > 0).length;
+                const cls = ci === catAtual ? 'bg-gold-gradient' : 'bg-[#111] border border-[#333] text-gray-400 hover:text-[#fcf6ba]';
+                return `<button onclick="setCat(${ci})" class="py-2 px-1 rounded-md text-[11px] font-bold uppercase tracking-wider ${cls}">${c.n}${n ? ' (' + n + ')' : ''}</button>`;
+            }).join('');
+        }
+
+        function renderLista() {
+            $('lista').innerHTML = DADOS[catAtual].i.map((it, ii) => {
+                const id = catAtual + '-' + ii;
+                return `<div class="flex items-center justify-between gap-3 bg-[#111] border border-[#333] rounded-md p-3">
+                    <div class="min-w-0"><p class="text-sm text-gray-200">${it[0]}</p><p class="text-[11px] text-gray-500">${brl(it[2] + it[3])} / ${it[1]}</p></div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <input type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="${qtd[id] || ''}" oninput="setQtd('${id}', this.value)" class="w-20 bg-[#1a1a1a] text-gray-200 p-2 border border-[#333] rounded-md text-right focus-gold">
+                        <span class="text-xs text-gray-500 w-6">${it[1]}</span>
+                    </div></div>`;
+            }).join('');
+        }
+
+        function setCat(ci) { catAtual = ci; renderTabs(); renderLista(); }
+
+        function setQtd(id, v) {
+            qtd[id] = parseFloat(v) || 0;
+            $('box-resultado').classList.add('hidden');   // resultado antigo deixa de valer
+            renderTabs();
+        }
+
+        function setNota(b) {
+            comNota = b;
+            [['nf0', !b], ['nf1', b]].forEach(([id, on]) => {
+                $(id).className = 'flex-1 py-2 rounded-md text-xs font-bold uppercase tracking-wider ' +
+                    (on ? 'bg-gold-gradient' : 'bg-[#111] border border-[#333] text-gray-400');
+            });
+            if (!$('box-resultado').classList.contains('hidden')) calcularOrcamento();
+        }
+
+        // Mesmas fórmulas da planilha: serviço = qtd*preço, material = qtd*material, dias = qtd*minutos/480
+        function totais() {
+            let sv = EXTRAS, mt = 0, dias = 0; const itens = [];
+            DADOS.forEach((c, ci) => c.i.forEach((it, ii) => {
+                const q = qtd[ci + '-' + ii];
+                if (q > 0) {
+                    sv += q * it[2]; mt += q * it[3]; dias += q * it[4] / MIN_DIA;
+                    itens.push({ c: c.n, n: it[0], u: it[1], q });
+                }
+            }));
+            const f = comNota ? 1 + ACRESCIMO_NF : 1;
+            const tot = (sv + mt + EPI) * f, desc = sv * f * DESC_AVISTA;
+            return {
+                itens, tot, aVista: tot - desc, soMO: sv * f - desc,
+                d1: Math.ceil(dias - 1e-9), d2: Math.ceil(dias * MARGEM_PRAZO - 1e-9)
+            };
+        }
+
+        function calcularOrcamento() {
+            const t = totais();
+            if (!t.itens.length) {
+                showMsg('Informe a quantidade de pelo menos um serviço.');
+                $('box-resultado').classList.add('hidden');
+                return;
+            }
+            $('valor-total').innerText = brl(t.tot);
+            $('v-avista').innerText = brl(t.aVista);
+            $('v-mo').innerText = brl(t.soMO);
+            $('v-prazo').innerText = (t.d1 === t.d2 ? t.d1 : t.d1 + ' a ' + t.d2) + (t.d2 > 1 ? ' dias' : ' dia');
+            $('box-resultado').classList.remove('hidden');
+        }
+
+        function enviarWhatsapp() {
+            const t = totais();
+            const linhas = t.itens.map(i => `• ${i.n} (${i.c}): ${i.q.toLocaleString('pt-BR')} ${i.u}`).join('\n');
+            const numeroTelefone = "5511980637724";
+
+            const mensagem = `Olá, *RM Pinturas*! ✨\n\nFiz uma simulação no sistema online e gostaria de fechar o serviço. Aqui estão os meus dados:\n\n` +
+                             `*Nome:* ${dbCliente.nome}\n` +
+                             `*E-mail:* ${dbCliente.email}\n` +
+                             `*Contato:* ${dbCliente.telefone}\n\n` +
+                             `*Serviços:*\n${linhas}\n\n` +
+                             `*Nota fiscal:* ${comNota ? 'Com nota (+6%)' : 'Sem nota'}\n` +
+                             `*Valor Simulado:* ${brl(t.tot)}\n` +
+                             `*À vista (-5%):* ${brl(t.aVista)}\n` +
+                             `*Prazo estimado:* ${$('v-prazo').innerText}\n\n` +
+                             `Podemos conversar para agendar?`;
+
+            window.open(`https://wa.me/${numeroTelefone}?text=${encodeURIComponent(mensagem)}`, '_blank');
+        }
+    </script>
+
+    <!-- ===== NAVEGAÇÃO ENTRE APRESENTAÇÃO E ORÇAMENTO (mesmo arquivo) ===== -->
+    <script>
+        // Duas telas no mesmo arquivo: "#orcamento" mostra o cadastro/simulador;
+        // qualquer outro endereço mostra a apresentação. O botão voltar do navegador funciona.
+        function mostrarTela() {
+            const orcamento = location.hash === '#orcamento';
+            document.getElementById('apresentacao').style.display = orcamento ? 'none' : '';
+            document.getElementById('voltar-inicio').style.display = orcamento ? '' : 'none';
+            document.getElementById('painel').style.display = orcamento ? '' : 'none';
+            window.scrollTo(0, 0);
+        }
+        window.addEventListener('hashchange', mostrarTela);
+        mostrarTela();
+    </script>
+</body>
+</html>
