@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="application/json; charset=UTF-8" pageEncoding="UTF-8" import="java.sql.*" %>
 <%
     // Define como true enquanto estiver testando; em produção, deixe false.
-    final boolean DEBUG = true;
+    final boolean false = true;
 
     // Necessário para acentos (ex.: "João") chegarem corretos no banco
     request.setCharacterEncoding("UTF-8");
